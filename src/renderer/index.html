@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>桌面提醒</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="left">
+        <h2>篩選</h2>
+        <button data-filter="today">今日</button>
+        <button data-filter="overdue">逾期</button>
+        <button data-filter="important">有提醒</button>
+        <button data-filter="all" class="active">所有任務</button>
+        <button data-filter="deleted">垃圾桶</button>
+      </aside>
+      <main class="center">
+        <div class="toolbar">
+          <input id="quickTitle" placeholder="快速新增任務" />
+          <button id="addTask">新增</button>
+          <button id="undo">撤銷</button>
+          <button id="redo">重做</button>
+        </div>
+        <ul id="taskList"></ul>
+        <div class="io-toolbar">
+          <button id="exportCsvBtn">匯出 CSV</button>
+          <button id="importJsonBtn">匯入 JSON</button>
+          <input type="file" id="importJsonInput" accept=".json" style="display:none" />
+        </div>
+        <div id="importMsg"></div>
+        <h3>提醒事件</h3>
+        <ul id="reminderFeed"></ul>
+      </main>
+      <section class="right">
+        <h2>詳細編輯面板</h2>
+        <div id="detailEmpty">請先選擇任務</div>
+        <div id="detail" class="hidden">
+          <label>內容</label>
+          <input id="detailTitle" />
+          <label>描述</label>
+          <textarea id="detailDescription"></textarea>
+          <label>提醒時間</label>
+          <input id="detailReminderAt" type="datetime-local" />
+          <button id="detailSave">儲存</button>
+          <div id="detailMsg"></div>
+          <label>待辦清單</label>
+          <div id="detailChecklist"></div>
+          <div class="checklist-add">
+            <input id="checklistNewText" placeholder="新增待辦項目" />
+            <button id="checklistAdd">新增</button>
+          </div>
+        </div>
+
+        <h2>提醒設定</h2>
+        <div class="settingsGrid">
+          <label>DND 開始</label><input id="sDndStart" type="time" />
+          <label>DND 結束</label><input id="sDndEnd" type="time" />
+          <label>通知佇列間隔(ms)</label><input id="sQueue" type="number" min="0" />
+          <label>升級提醒間隔(分鐘)</label><input id="sEscMinutes" type="number" min="1" />
+          <label>升級提醒最大次數</label><input id="sEscMax" type="number" min="0" />
+          <label>漏接彙總閾值</label><input id="sMissed" type="number" min="1" />
+        </div>
+        <button id="saveSettings">儲存設定</button>
+        <div id="settingsMsg"></div>
+
+        <h2>Watchdog 事件</h2>
+        <button id="refreshWatchdog">重新整理</button>
+        <div id="watchdogSummary"></div>
+        <ul id="watchdogEvents"></ul>
+      </section>
+    </div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

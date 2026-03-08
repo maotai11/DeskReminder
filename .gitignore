@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Release packages (binary, installer, win-unpacked)
+release/
+
+# Local development data (tasks, settings, logs)
+data/
+
+# Test / E2E reports
+reports/
+
+# Misc
+*.log
+.DS_Store

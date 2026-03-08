@@ -1,0 +1,55 @@
+{
+    "name":  "deskreminder",
+    "version":  "1.0.0",
+    "description":  "Windows 桌面提醒應用程式",
+    "main":  "dist/main/main.js",
+    "scripts":  {
+                    "build":  "tsc -p tsconfig.json \u0026\u0026 powershell -ExecutionPolicy Bypass -File scripts/copy-static.ps1",
+                    "gen-icon":  "node scripts/gen-icon.js",
+                    "kill-app":  "powershell -Command \"Stop-Process -Name DeskReminder -Force -ErrorAction SilentlyContinue; exit 0\"",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest",
+                    "start":  "npm run build \u0026\u0026 electron .",
+                    "clean-machine:check":  "powershell -ExecutionPolicy Bypass -File scripts/clean-machine-check.ps1 -OutFile reports/clean-machine-report.json",
+                    "package:win":  "npm run kill-app \u0026\u0026 npm run gen-icon \u0026\u0026 npm run build \u0026\u0026 electron-builder --win nsis portable --publish never",
+                    "e2e:packaged":  "powershell -ExecutionPolicy Bypass -File scripts/e2e-packaged-validation.ps1 -BuildPackage -AutoSimulate -OutFile reports/packaged-e2e-report.json",
+                    "e2e:toast:manual":  "powershell -ExecutionPolicy Bypass -File scripts/manual-toast-validation.ps1 -OutFile reports/manual-toast-validation-report.json",
+                    "e2e:sleep-stress":  "powershell -ExecutionPolicy Bypass -File scripts/e2e-sleep-hibernate-stress.ps1 -Cycles 8 -CycleMs 5000 -OutFile reports/sleep-stress-report.json",
+                    "e2e:hibernate:real":  "powershell -ExecutionPolicy Bypass -File scripts/e2e-hibernate-real.ps1 -ProbeLeadSec 120 -ResumeLatencyThresholdSec 30 -OutFile reports/hibernate-real-report.json",
+                    "e2e:toast:manual:template":  "powershell -ExecutionPolicy Bypass -File scripts/manual-toast-validation.ps1 -TemplateOnly -OutFile reports/manual-toast-validation-report.json",
+                    "e2e:hibernate:real:template":  "powershell -ExecutionPolicy Bypass -File scripts/e2e-hibernate-real.ps1 -TemplateOnly -OutFile reports/hibernate-real-report.json"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "devDependencies":  {
+                            "@types/node":  "^25.3.5",
+                            "electron":  "^40.8.0",
+                            "electron-builder":  "^26.8.1",
+                            "typescript":  "^5.9.3",
+                            "vitest":  "^4.0.18"
+                        },
+    "build":  {
+                  "appId":  "com.lin.deskreminder",
+                  "productName":  "DeskReminder",
+                  "asar":  true,
+                  "directories":  {
+                                      "output":  "release"
+                                  },
+                  "files":  [
+                                "dist/**/*",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             "nsis",
+                                             "portable"
+                                         ],
+                              "icon":  "assets/icon.ico",
+                              "signAndEditExecutable":  false
+                          }
+              }
+}
